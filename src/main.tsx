@@ -23,9 +23,11 @@ if (typeof window !== 'undefined' && CLARITY_ID && CLARITY_ID !== 'YOUR_CLARITY_
   }
 }
 
-const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID ?? 'G-XXXXXXXXXX';
-ReactGA.initialize(GA_MEASUREMENT_ID); // Replace with your GA4 Measurement ID from analytics.google.com
-ReactGA.send({ hitType: 'pageview', page: window.location.pathname });
+const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID ?? '';
+if (GA_MEASUREMENT_ID && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX') {
+  ReactGA.initialize(GA_MEASUREMENT_ID);
+  ReactGA.send({ hitType: 'pageview', page: window.location.pathname });
+}
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

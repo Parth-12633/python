@@ -69,7 +69,7 @@ export default function Home() {
             "name": "NovaCraft Studio",
             "description": "Premium software development and AI agency",
             "url": "${APP_URL}",
-            "logo": "${APP_URL}/logo.png",
+            "logo": "${APP_URL}/favicon.svg",
             "contactPoint": {
               "@type": "ContactPoint",
               "contactType": "customer service",

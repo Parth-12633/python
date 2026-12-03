@@ -2,5 +2,4 @@ User-agent: *
 
 Allow: /
 
-# TODO: Replace the placeholder with your production domain, e.g. https://example.com/sitemap.xml
-Sitemap: /sitemap.xml
+Sitemap: https://teamnovacraftstudio.netlify.app/sitemap.xml
