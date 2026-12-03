@@ -145,13 +145,11 @@ export const projectsData: Project[] = [
       'Real-time fabric inventory control and job costing',
       'Direct customer live tracking via secure public links'
     ],
-    previewImage: '/projects/s.png',
+    previewImage: '/projects/hingu-erp.png',
     liveUrl: 'https://hingutailors.vercel.app/login',
     images: [
-      '/projects/s1.png',
-      '/projects/s2.png',
-      '/projects/s3.png',
-      '/projects/s4.png'
+      '/projects/hingu-erp.png',
+      '/projects/hingu-login.png'
     ]
   },
   {
@@ -179,9 +177,8 @@ export const projectsData: Project[] = [
     previewImage: '/projects/aurevo.png',
     liveUrl: 'https://auerevo-minerals.vercel.app/',
     images: [
-      '/projects/aurevo1.png',
-      '/projects/aurevo2.png',
-      '/projects/aurevo3.png'
+      '/projects/aurevo.png',
+      '/projects/aurevo1.png'
     ]
   },
   {
