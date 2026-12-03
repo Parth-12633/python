@@ -37,8 +37,8 @@ const legalLinks: [LegalKey, string][] = [
 ];
 
 const socials = [
-  { href: 'https://github.com', label: 'GitHub', icon: Github },
-  { href: 'https://linkedin.com', label: 'LinkedIn', icon: Linkedin }
+  { href: 'https://github.com/darshvk12', label: 'GitHub', icon: Github },
+  { href: 'https://www.linkedin.com/in/darsh-davawala-5a28aa312', label: 'LinkedIn', icon: Linkedin }
 ];
 
 function Heading({ children }: { children: React.ReactNode }) {

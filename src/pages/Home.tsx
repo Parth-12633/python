@@ -77,8 +77,8 @@ export default function Home() {
             },
             "address": { "@type": "PostalAddress", "addressCountry": "IN" },
             "sameAs": [
-              "https://github.com/YOUR_GITHUB",
-              "https://linkedin.com/company/YOUR_LINKEDIN"
+              "https://github.com/darshvk12",
+              "https://www.linkedin.com/in/darsh-davawala-5a28aa312"
             ]
           }
         `}</script>
