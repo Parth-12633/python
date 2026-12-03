@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
 import { toast } from 'react-hot-toast';
 import ReactGA from 'react-ga4';
 import { ArrowRight, CalendarDays, Clock, Loader2, MessageCircle, ShieldCheck } from 'lucide-react';
-import { CALENDLY_URL, EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, whatsappLink } from '../../config';
+import { CALENDLY_URL, WEB3FORMS_ACCESS_KEY, whatsappLink } from '../../config';
 import { Magnetic } from '../ui/Magnetic';
 import { Reveal } from '../ui/Reveal';
 import { ParallaxWord } from '../ui/ParallaxWord';
@@ -51,6 +50,8 @@ export function Contact() {
     const data = new FormData(formRef.current);
     const name = String(data.get('user_name') ?? '').trim();
     const email = String(data.get('user_email') ?? '').trim();
+    const whatsapp = String(data.get('user_whatsapp') ?? '').trim();
+    const company = String(data.get('user_company') ?? '').trim();
     const message = String(data.get('message') ?? '').trim();
 
     if (!name || !email || !message) {
@@ -62,18 +63,38 @@ export function Contact() {
       return;
     }
 
-    const replyTo = formRef.current.querySelector('input[name="reply_to"]') as HTMLInputElement | null;
-    if (replyTo) replyTo.value = email;
-
     setSending(true);
     ReactGA.event({ category: 'Contact', action: 'Form Submitted' });
 
     try {
-      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, EMAILJS_PUBLIC_KEY);
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New NovaCraft Studio Inquiry from ${name}`,
+          from_name: 'NovaCraft Studio Website',
+          replyto: email,
+          name,
+          email,
+          phone: whatsapp || 'Not provided',
+          company: company || 'Not provided',
+          message
+        })
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Web3Forms submission failed');
+      }
+
       toast.success("Message sent! We'll be in touch within 24 hours.");
       formRef.current.reset();
     } catch (error) {
-      console.error('EmailJS error:', error);
+      console.error('Web3Forms error:', error);
       toast.error('Something went wrong. Please try WhatsApp instead.');
     } finally {
       setSending(false);
