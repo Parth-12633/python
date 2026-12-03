@@ -1,4 +1,4 @@
-export const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? 'YOUR_WEB3FORMS_ACCESS_KEY';
+export const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? '9c1c2f54-0b53-4ee3-bc86-d81cfd877af6';
 export const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL ?? 'https://calendly.com/darshvk12/novacraft-studio';
 export const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER ?? '918928653588';
 export const APP_URL = import.meta.env.VITE_APP_URL ?? 'https://teamnovacraftstudio.netlify.app';
